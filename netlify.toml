@@ -3,7 +3,9 @@
   publish = "site"
   command = ""
   # site/ 가 안 바뀐 push(문서만 수정 등)는 배포를 건너뜀 → 크레딧(배포 1회 15) 절약
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/"
+  # 단, 캐시가 없어 비교할 이전 커밋이 없으면(CACHED_COMMIT_REF = COMMIT_REF) 그냥 배포한다
+  # (2026-11-29: 4주 만의 push가 이 때문에 "바뀐 것 없음"으로 취소됐음)
+  ignore = 'if [ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ]; then exit 1; fi; git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- site/'
 
 # 캐시: HTML은 항상 최신, 이미지/아이콘은 1주일
 [[headers]]
