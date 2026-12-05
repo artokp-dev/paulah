@@ -143,3 +143,10 @@ body{background:#f7f7f4;}
   .sp-call-d{margin-left:0;}
   .sp-main{padding-top:44px;}
 }
+/* 건강검진 표 바로가기 (메인·검진 쪽 '강아지/고양이 검진 안내' 버튼) — 상단 고정 메뉴(70px)에 제목이 가리지 않게 */
+.sp-h3[id]{scroll-margin-top:90px;}
+/* 진료비 안내 (/fees/, 2026-12-05) */
+.sp-fee td:first-child{white-space:normal;}
+.sp-fee th:last-child,.sp-fee td:last-child{text-align:right;white-space:nowrap;}
+.sp-fee td:last-child{color:var(--navy-dark);font-weight:700;font-variant-numeric:tabular-nums;}
+.sp-fee-sub{display:block;font-size:0.8rem;font-weight:400;color:var(--tl);margin-top:2px;}

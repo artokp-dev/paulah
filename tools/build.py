@@ -145,7 +145,8 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
     e = html.escape
     legal = meta.get('legal', False)
     if legal:
-        meta_line = f'시행일 <time datetime="{meta["effective"]}">{ko_date(meta["effective"])}</time>'
+        label = meta.get('effective_label', '시행일')
+        meta_line = f'{label} <time datetime="{meta["effective"]}">{ko_date(meta["effective"])}</time>'
         topics_section = ''
     else:
         meta_line = (f'작성 · 24시 폴 동물병원 수의사 &nbsp;|&nbsp; 최종 수정 '
@@ -250,7 +251,7 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
   365일 24시간 진료 · 24시간 수의사 상주<br>
   <div class="ftopics">진료 안내: {foot_topics}</div>
   인스타그램: <a href="https://www.instagram.com/24paulah" target="_blank" rel="noopener" style="color:var(--gold);">@24paulah</a> · 블로그: <a href="https://blog.naver.com/hwrat" target="_blank" rel="noopener">blog.naver.com/hwrat</a><br><br>
-  <a href="../privacy/" style="font-size:0.72rem;color:rgba(255,255,255,0.55);text-decoration:underline;">개인정보처리방침</a><br>
+  <a href="../fees/" style="font-size:0.72rem;color:rgba(255,255,255,0.55);text-decoration:underline;">진료비 안내</a><span style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin:0 8px;">·</span><a href="../privacy/" style="font-size:0.72rem;color:rgba(255,255,255,0.55);text-decoration:underline;">개인정보처리방침</a><br>
   <span style="font-size:0.69rem;color:rgba(255,255,255,0.16);">© 2026 Paul Animal Hospital. All rights reserved.</span>
 </footer>
 
