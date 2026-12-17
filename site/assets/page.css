@@ -196,3 +196,10 @@ body{background:#f7f7f4;}
   body:has(.sp-emergency-note) #topnav .nn {font-size:.92rem;}
   body:has(.sp-emergency-note) #topnav .nt {padding-inline:7px;}
 }
+
+/* 2026-12 시안: 이물·내시경 페이지 실제 사진 2장 */
+.sp-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+.sp-photos figure{margin:0;background:#fff;border:1px solid var(--bdr);border-radius:14px;overflow:hidden;}
+.sp-photos img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#111;}
+.sp-photos figcaption{padding:10px 14px 12px;font-size:0.8rem;color:var(--tl);line-height:1.6;}
+@media(max-width:760px){.sp-photos{grid-template-columns:1fr;}}
