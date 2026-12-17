@@ -1254,3 +1254,20 @@ body{animation:none!important;background:var(--cream)!important;}
 .park-note strong{display:block;color:var(--navy-dark);font-size:0.82rem;margin-bottom:2px;}
 /* 작은 휴대폰에서 상단 전화번호가 두 줄로 깨지는 것 방지 */
 @media(max-width:420px){.nt{white-space:nowrap;padding:7px 13px;font-size:0.82rem;}.ne{display:none;}}
+
+/* 2026-12 시안: 휴대폰 의료진 카드 접기 (PC는 그대로) */
+.doc-toggle{display:none;}
+@media(max-width:760px){
+  .doc-card{margin-bottom:14px!important;}
+  .doc-left{display:grid!important;grid-template-columns:92px 1fr;column-gap:16px;align-items:start;text-align:left!important;padding:20px 18px 16px!important;}
+  .doc-photo{grid-row:1 / span 4;width:92px!important;height:112px!important;margin:0!important;border-radius:12px!important;}
+  .doc-name{font-size:1.2rem!important;margin:2px 0 2px!important;}
+  .doc-role{margin-bottom:10px!important;}
+  .doc-divider{display:none!important;}
+  .doc-specs{flex-direction:row!important;flex-wrap:wrap;gap:5px!important;}
+  .doc-spec-tag{padding:4px 9px!important;font-size:0.7rem!important;}
+  .doc-right{display:none;}
+  .doc-card.open .doc-right{display:block;}
+  .doc-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;border:0;border-top:1px solid var(--bdr);background:#fff;color:var(--navy);font:inherit;font-size:0.86rem;font-weight:700;cursor:pointer;}
+  .doc-card.open .doc-toggle span{display:inline-block;transform:rotate(180deg);}
+}
