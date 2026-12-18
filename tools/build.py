@@ -43,10 +43,20 @@ FONT = ('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;
 # 진료 안내 페이지 목록 (하단 '다른 진료 안내'와 푸터 링크에 쓰임)
 TOPICS = [
     ('checkup', '건강검진', 'i-checkup', '나이별 검진 주기 · 3단계 프로그램'),
+    ('vaccination', '예방접종 · 첫 진료', 'i-calendar', '아기 강아지·고양이 접종 · 구충'),
     ('heart', '심장 · 노령동물 내과', 'i-heart', '심장초음파 · 만성질환 관리'),
     ('dental', '치과 · 스케일링', 'i-tooth', '스케일링 · 발치 · 치주 치료'),
     ('endoscopy', '이물 삼킴 · 내시경', 'i-scope', '내시경 800건 · 식도·위 이물 제거'),
     ('emergency', '24시 응급 · 오시는 길', 'i-emergency', '24시간 수의사 상주 · 위치 안내'),
+]
+
+# 증상별 안내 페이지 (하단 '증상별 안내' 카드와 푸터 링크에 쓰임)
+SYMPTOMS = [
+    ('vomiting', '강아지 구토 · 설사', 'i-dog', '바로 와야 할 때 · 이물 · 위험한 음식'),
+    ('pyometra', '자궁축농증', 'i-scissors', '발정 뒤 증상 · 수술 · 중성화 예방'),
+    ('cat-urinary', '고양이 혈뇨 · 소변 문제', 'i-cat', '수컷 요도 막힘 · 바로 와야 할 때'),
+    ('seizure', '경련 · 발작', 'i-paw', '5분 · 하루 두 번 기준 · 대처법'),
+    ('cough', '강아지 기침', 'i-dog', '심장병 · 기관허탈 · 자는 숨 세기'),
 ]
 
 CLINIC = {
@@ -142,7 +152,11 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
     topic_cards = '\n'.join(
         f'      <a href="../{s}/" class="sp-topic{" on" if s == slug else ""}"><svg class="ic"><use href="#{ic}"></use></svg>'
         f'<b>{name}</b><span>{desc}</span></a>' for s, name, ic, desc in TOPICS)
+    symptom_cards = '\n'.join(
+        f'      <a href="../{s}/" class="sp-topic{" on" if s == slug else ""}"><svg class="ic"><use href="#{ic}"></use></svg>'
+        f'<b>{name}</b><span>{desc}</span></a>' for s, name, ic, desc in SYMPTOMS)
     foot_topics = ' · '.join(f'<a href="../{s}/">{name}</a>' for s, name, _, _ in TOPICS)
+    foot_symptoms = ' · '.join(f'<a href="../{s}/">{name}</a>' for s, name, _, _ in SYMPTOMS)
     e = html.escape
     legal = meta.get('legal', False)
     if legal:
@@ -156,6 +170,12 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
       <h2 class="sp-h2">다른 진료 안내</h2>
       <div class="sp-topics">
 {topic_cards}
+      </div>
+    </section>
+    <section class="sp-sec">
+      <h2 class="sp-h2">증상별 안내</h2>
+      <div class="sp-topics">
+{symptom_cards}
       </div>
     </section>
 '''
@@ -251,6 +271,7 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
   경기도 성남시 분당구 성남대로 385 분당클리닉빌딩 1층 102호 · TEL: <a href="tel:031-717-7558" style="color:inherit;font-weight:700;text-decoration:none;">031-717-7558</a><br>
   365일 24시간 진료 · 24시간 수의사 상주<br>
   <div class="ftopics">진료 안내: {foot_topics}</div>
+  <div class="ftopics">증상별 안내: {foot_symptoms} · <a href="../en/" lang="en">English</a></div>
   인스타그램: <a href="https://www.instagram.com/24paulah" target="_blank" rel="noopener" style="color:var(--gold);">@24paulah</a> · 블로그: <a href="https://blog.naver.com/hwrat" target="_blank" rel="noopener">blog.naver.com/hwrat</a><br><br>
   <a href="../fees/" style="font-size:0.72rem;color:rgba(255,255,255,0.55);text-decoration:underline;">진료비 안내</a><span style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin:0 8px;">·</span><a href="../privacy/" style="font-size:0.72rem;color:rgba(255,255,255,0.55);text-decoration:underline;">개인정보처리방침</a><br>
   <span style="font-size:0.69rem;color:rgba(255,255,255,0.16);">© 2026 Paul Animal Hospital. All rights reserved.</span>
@@ -321,9 +342,43 @@ def main():
         out.parent.mkdir(exist_ok=True)
         out.write_text(page_html(slug, meta, hero, main_html, sprite, ver, page_date(f)), encoding='utf-8')
         built.append((slug, len(faq_items(main_html)), len(meta['title']), len(meta['description'])))
+    build_en(sprite, ver)
     write_rss(index_html)
     for slug, nfaq, lt, ld in built:
         print(f'{slug:10s}  FAQ {nfaq}개  제목 {lt}자  설명 {ld}자')
+
+
+def build_en(sprite, ver):
+    """영어 안내 페이지: tools/en/index.html 원고 → site/en/index.html
+    (틀이 한국어 페이지와 달라 원고에 전체 HTML을 두고, 아이콘·CSS 버전·구조화 데이터·네이버 측정 코드만 끼워 넣는다)"""
+    src_path = ROOT / 'tools' / 'en' / 'index.html'
+    if not src_path.exists():
+        return
+    src = src_path.read_text(encoding='utf-8')
+    updated = page_date(src_path)
+    months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+              'September', 'October', 'November', 'December']
+    updated_en = f'{months[int(updated[5:7]) - 1]} {int(updated[8:])}, {updated[:4]}'
+    url = f'{DOMAIN}/en/'
+    title = re.search(r'<title>(.*?)</title>', src).group(1)
+    desc = re.search(r'<meta name="description" content="(.*?)">', src).group(1)
+    graph = [
+        {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': html.unescape(title),
+         'description': html.unescape(desc), 'inLanguage': 'en',
+         'isPartOf': {'@type': 'WebSite', '@id': f'{DOMAIN}/#website', 'name': '24시 폴 동물병원', 'url': f'{DOMAIN}/'},
+         'about': {'@id': f'{DOMAIN}/#clinic'}, 'dateModified': updated},
+    ]
+    faqs = faq_items(src)
+    if faqs:
+        graph.append({'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': 'en', 'mainEntity': faqs})
+    jsonld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
+    sample = page_html('x', {'title': '', 'description': '', 'crumb': '', 'eyebrow': '', 'h1': ''}, '', '', '', ver, updated)
+    wcs = re.search(r'(<!-- 네이버 광고 전환추적.*?</script>\s*<script type="text/javascript">.*?</script>)', sample, re.S).group(1)
+    out = (src.replace('{{JSONLD}}', jsonld).replace('{{VER}}', ver).replace('{{SPRITE}}', sprite)
+              .replace('{{UPDATED}}', updated).replace('{{UPDATED_EN}}', updated_en).replace('{{WCS}}', wcs))
+    (SITE / 'en').mkdir(exist_ok=True)
+    (SITE / 'en' / 'index.html').write_text(out, encoding='utf-8')
+    print(f'en          FAQ {len(faqs)}개  제목 {len(title)}자  설명 {len(desc)}자')
 
 
 def write_rss(index_html):
