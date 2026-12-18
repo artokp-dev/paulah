@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="../assets/base.css?v={{VER}}">
 <link rel="stylesheet" href="../assets/page.css?v={{VER}}">
 </head>
-<body>{{SPRITE}}
+<body class="has-fbar">{{SPRITE}}
 
 <!-- 이 파일은 tools/build.py 가 tools/en/index.html 로 만든 결과물입니다. 문구는 원고 파일에서 고치세요. -->
 <nav id="topnav">
@@ -93,6 +93,18 @@
         </dl>
       </div>
       <div class="sp-tip"><p><b>Show this to your taxi driver</b> — <span lang="ko">경기도 성남시 분당구 성남대로 385 분당클리닉빌딩 1층, 24시 폴 동물병원</span></p></div>
+      <div class="map-link-box">
+        <a href="https://map.naver.com/p/entry/place/37867884" target="_blank" rel="noopener" class="map-link-btn naver">
+          <div class="map-link-icon" style="background:#03C75A;color:#fff;font-weight:900;font-size:1rem;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;">N</div>
+          <div><div class="map-link-title">Open in Naver Map</div><div class="map-link-sub">Walking, subway and bus directions</div></div>
+          <div class="map-link-arrow">→</div>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=24%EC%8B%9C+%ED%8F%B4+%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90+%EC%84%B1%EB%82%A8%EB%8C%80%EB%A1%9C+385" target="_blank" rel="noopener" class="map-link-btn google">
+          <div class="map-link-icon" style="background:#fff;color:#1a73e8;font-weight:900;font-size:1rem;width:44px;height:44px;border-radius:12px;border:1px solid rgba(26,115,232,0.25);display:flex;align-items:center;justify-content:center;">G</div>
+          <div><div class="map-link-title">Open in Google Maps</div><div class="map-link-sub">Location, photos and reviews</div></div>
+          <div class="map-link-arrow">→</div>
+        </a>
+      </div>
     </section>
 
     <section class="sp-sec" id="urgent">
@@ -183,7 +195,7 @@
   <span style="font-size:0.69rem;color:rgba(255,255,255,0.16);">© 2026 Paul Animal Hospital. All rights reserved.</span>
 </footer>
 
-<div class="floaters">
+<div class="floaters fb3">
   <a href="https://pf.kakao.com/_xfkxekM/chat" target="_blank" rel="noopener" class="fb fk"><svg class="ic"><use href="#i-chat"></use></svg> KakaoTalk</a>
   <a href="tel:+82-31-717-7558" class="fb ft2"><svg class="ic"><use href="#i-phone"></use></svg> Call 24/7</a>
 </div>

@@ -209,7 +209,7 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
 <link rel="stylesheet" href="../assets/page.css?v={ver}">
 <link rel="alternate" type="application/rss+xml" title="24시 폴 동물병원" href="{DOMAIN}/rss.xml">
 </head>
-<body>{sprite}
+<body class="has-fbar">{sprite}
 
 <!-- 이 파일은 tools/build.py 가 tools/pages/{slug}.html 로 만든 결과물입니다. 문구는 원고 파일에서 고치세요. -->
 <nav id="topnav">
@@ -277,9 +277,11 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
   <span style="font-size:0.69rem;color:rgba(255,255,255,0.16);">© 2026 Paul Animal Hospital. All rights reserved.</span>
 </footer>
 
-<div class="floaters">
+<!-- 휴대폰에서는 홈과 같은 하단 한 줄 바(전화·카카오·네이버 예약) + 본문 아래 여백 — 2026-12-18 GPT 20번 점검 반영 -->
+<div class="floaters fb3">
   <a href="https://pf.kakao.com/_xfkxekM/chat" target="_blank" rel="noopener" class="fb fk"><svg class="ic"><use href="#i-chat"></use></svg> 카카오 상담</a>
-  <a href="tel:031-717-7558" class="fb ft2"><svg class="ic"><use href="#i-phone"></use></svg> 031-717-7558</a>
+  <a href="https://naver.me/xKyevLBK" target="_blank" rel="noopener" class="fb fnv" aria-label="일반 진료 네이버 예약"><b>N</b> 네이버 예약</a>
+  <a href="tel:031-717-7558" class="fb ft2"><svg class="ic"><use href="#i-phone"></use></svg> <span class="fbw">031-717-7558</span><span class="fbm">전화 예약</span></a>
 </div>
 
 <script>

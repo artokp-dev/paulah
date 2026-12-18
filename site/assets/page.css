@@ -203,3 +203,7 @@ body{background:#f7f7f4;}
 .sp-photos img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#111;}
 .sp-photos figcaption{padding:10px 14px 12px;font-size:0.8rem;color:var(--tl);line-height:1.6;}
 @media(max-width:760px){.sp-photos{grid-template-columns:1fr;}}
+/* 영어 페이지 구글 지도 버튼 — 2026-12-18 */
+.map-link-btn.google{background:linear-gradient(135deg,rgba(26,115,232,0.04),rgba(26,115,232,0.10));border-color:rgba(26,115,232,0.25);}
+.map-link-btn.google:hover{border-color:rgba(26,115,232,0.5);}
+#glance .map-link-box{margin-top:18px;}
