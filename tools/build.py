@@ -47,6 +47,7 @@ TOPICS = [
     ('heart', '심장 · 노령동물 내과', 'i-heart', '심장초음파 · 만성질환 관리'),
     ('dental', '치과 · 스케일링', 'i-tooth', '스케일링 · 발치 · 치주 치료'),
     ('endoscopy', '이물 삼킴 · 내시경', 'i-scope', '내시경 800건 · 식도·위 이물 제거'),
+    ('surgery', '외과 수술 · 중성화', 'i-scissors', '최소 절개 중성화 · 수술 전 검사 · 회복'),
     ('emergency', '24시 응급 · 오시는 길', 'i-emergency', '24시간 수의사 상주 · 위치 안내'),
 ]
 
@@ -180,6 +181,14 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
     </section>
 '''
 
+    # 휴대폰 하단 바의 네이버 버튼 글자: 페이지 META "bar_naver_label"이 있을 때만 휴대폰에서 바꿔 보임(PC 오른쪽 버튼은 그대로) — 2026-12-20 원장님 요청(접종·검진·치과)
+    bar_label = meta.get("bar_naver_label")
+    # PC 오른쪽 버튼 글자도 바꾸려면 META "bar_naver_label_pc" (2026-12-22 외과 페이지만, 수술 문의와 구별)
+    bar_pc = meta.get("bar_naver_label_pc", "네이버 예약")
+    bar_nv = f'<span class="fbw">{e(bar_pc)}</span><span class="fbm">{e(bar_label)}</span>' if bar_label else '네이버 예약'
+    # 페이지에만 걸 CSS가 필요할 때 META "page_class" (2026-12-22 외과 페이지)
+    page_cls = f' {e(meta["page_class"])}' if meta.get("page_class") else ''
+    bar_cls = ' fb3-long' if bar_label else ''
     return f'''<!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="UTF-8">
@@ -209,7 +218,7 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
 <link rel="stylesheet" href="../assets/page.css?v={ver}">
 <link rel="alternate" type="application/rss+xml" title="24시 폴 동물병원" href="{DOMAIN}/rss.xml">
 </head>
-<body class="has-fbar">{sprite}
+<body class="has-fbar{page_cls}">{sprite}
 
 <!-- 이 파일은 tools/build.py 가 tools/pages/{slug}.html 로 만든 결과물입니다. 문구는 원고 파일에서 고치세요. -->
 <nav id="topnav">
@@ -278,9 +287,9 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
 </footer>
 
 <!-- 휴대폰에서는 홈과 같은 하단 한 줄 바(전화·카카오·네이버 예약) + 본문 아래 여백 — 2026-12-18 GPT 20번 점검 반영 -->
-<div class="floaters fb3">
+<div class="floaters fb3{bar_cls}">
   <a href="https://pf.kakao.com/_xfkxekM/chat" target="_blank" rel="noopener" class="fb fk"><svg class="ic"><use href="#i-chat"></use></svg> 카카오 상담</a>
-  <a href="https://naver.me/xKyevLBK" target="_blank" rel="noopener" class="fb fnv" aria-label="일반 진료 네이버 예약"><b>N</b> 네이버 예약</a>
+  <a href="https://naver.me/xKyevLBK" target="_blank" rel="noopener" class="fb fnv" aria-label="일반 진료 네이버 예약"><b>N</b> {bar_nv}</a>
   <a href="tel:031-717-7558" class="fb ft2"><svg class="ic"><use href="#i-phone"></use></svg> <span class="fbw">031-717-7558</span><span class="fbm">전화 예약</span></a>
 </div>
 

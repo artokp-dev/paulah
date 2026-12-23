@@ -1275,3 +1275,20 @@ body{animation:none!important;background:var(--cream)!important;}
 /* 2026-12 시안: 진료과목 카드 진료 숫자 */
 .dcnum{display:inline-flex;align-items:baseline;gap:3px;font-size:0.8rem;font-weight:700;color:var(--navy-dark);background:#f6efe0;border-radius:8px;padding:3px 10px 4px;margin:-2px 0 12px;letter-spacing:-0.01em;}
 .dcnum b{font-family:"Noto Serif KR",serif;font-size:1.12rem;font-weight:700;color:#85651f;}
+/* 2026-12-20 시안: 중성화 수술 예약 안내 (홈 외과 카드 · 첫 진료 페이지 공통) */
+.nbook{margin-top:18px;padding-top:16px;border-top:1px solid rgba(26,58,107,0.12);}
+.nbook-q{font-size:0.86rem;font-weight:700;color:var(--navy-dark);margin:0 0 6px;word-break:keep-all;}
+.nbook-a{font-size:0.8rem;color:var(--tm);line-height:1.75;margin:0 0 12px;word-break:keep-all;}
+.nbook-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.nbook-btns a{flex:1 1 210px;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:8px;row-gap:1px;min-height:46px;padding:9px 14px;box-sizing:border-box;border-radius:12px;font-size:0.84rem;font-weight:700;text-decoration:none;line-height:1.35;transition:transform .2s;}
+.nbook-btns a:hover{transform:translateY(-2px);}
+.nbook-l{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.nbook-n{white-space:nowrap;font-weight:500;opacity:0.85;font-variant-numeric:tabular-nums;}
+.nbook-call{background:var(--navy);color:#fff;}
+.nbook-kakao{background:#FEE500;color:#3a1d00;}
+.sp-sec .nbook{margin-top:22px;padding:20px 22px;border:1px solid rgba(26,58,107,0.12);border-radius:16px;background:#fff;}
+.sp-sec .nbook-q{font-size:0.98rem;}
+.sp-sec .nbook-a{font-size:0.9rem;}
+#neuter{scroll-margin-top:90px;}
+/* 첫 진료·건강검진·치과만 하단 바 '일반진료 예약' — 아주 작은 휴대폰에서 글자 여유 */
+@media(max-width:359px){.floaters.fb3-long .fb{gap:4px;font-size:0.78rem;}}

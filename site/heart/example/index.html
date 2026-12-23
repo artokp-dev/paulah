@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 홈페이지용 예시 화면 (2026-12-21). 보호자용 심장 기록 화면(웹앱 버전 6)의 모양에 가짜 환자 '두유'를 넣은 고정 페이지.
+     검색 제외(noindex)이며 sitemap에 넣지 않는다. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[예시] 두유의 심장 건강 기록 · 24시 폴동물병원</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#121a2e;--mute:#5b6477;--rule:#e1e5ee;--line:#1d3c8f;--wash:rgba(29,60,143,.07);--accink:#c2392d;--good:#137a2e;--warn:#a65800;--navy:#021a43;--coral:#ff6f61;--card:#f4f6fb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0a1128;--ink:#e9edf7;--mute:#9aa4bd;--rule:#25315a;--line:#9db1ff;--wash:rgba(157,177,255,.1);--accink:#ff9a8f;--good:#53c556;--warn:#fbb315;--card:#111b3a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+h1,h2{font-family:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,8vw,54px)}
+h2{font-size:clamp(26px,5vw,38px)}
+h3{margin:0;font-size:18px;line-height:1.35}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(34px,6vw,72px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.scroll{overflow-x:auto}
+.sub{color:var(--mute);margin-top:10px;max-width:40em}
+
+/* 예시 표시 띠: 화면을 어디서 캡처해도 '예시'가 남도록 위에 붙여 둔다 */
+.ex{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:#ffe9b8;color:#3d2c00;font-size:14px;line-height:1.4;border-bottom:1px solid #e2c27a}
+.ex b{display:block;font-size:15px}
+.ex a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#021a43;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+section[id],footer[id]{scroll-margin-top:62px}
+#stage,#trend{scroll-margin-top:92px}
+.back{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 24px;border-radius:999px;background:#fff;color:#021a43;font-weight:800;text-decoration:none}
+
+/* 머리 */
+.hero{background:var(--navy);color:#fff;padding-bottom:clamp(24px,4vw,56px)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
+@media(min-width:780px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+.brand{display:flex;align-items:center;gap:14px;font-size:14px;line-height:1.45;color:#c4cfee;margin-bottom:clamp(22px,4vw,40px)}
+.brand img{height:58px;width:auto}
+.meta{font-size:17px;color:#dfe5f6;margin:12px 0 22px}
+.chip{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border-radius:999px;padding:7px 20px 7px 7px;font-weight:600;font-size:16px;line-height:1.35}
+.chip b{flex:none;background:var(--coral);color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:800}
+.upd{font-size:15px;color:#c4cfee;margin-top:20px}
+figure{margin:0}
+.heart svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.heart figcaption{font-size:15.5px;color:#dfe5f6;max-width:430px;margin:6px auto 0}
+.heart figcaption b{color:#ffb3a7}
+.jet path{stroke-dasharray:11 7;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@media(prefers-reduced-motion:reduce){.jet path{animation:none;stroke-dasharray:none}}
+
+nav.toc{display:flex;gap:22px;padding:0 max(5vw,16px);border-bottom:1px solid var(--rule)}
+nav.toc a{flex:none;display:flex;align-items:center;min-height:52px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+/* 결과 */
+.lead{font-size:clamp(18px,2.4vw,21px);line-height:1.65;max-width:36em;margin-top:18px;white-space:pre-line}
+.note{margin-top:20px;max-width:40em;background:var(--card);border-left:4px solid var(--coral);border-radius:4px 16px 16px 4px;padding:16px 20px}
+.note .lead{margin-top:6px}
+.who{font-size:14px;color:var(--mute);font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px;margin-top:34px}
+@media(min-width:780px){.figs{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}
+.fig{border-top:2px solid var(--ink);padding-top:12px}
+.fl{font-size:15.5px;font-weight:700}
+.fl small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.fv{font-size:clamp(34px,6vw,48px);font-weight:700;line-height:1.1;margin:10px 0 4px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fv span{font-size:15px;font-weight:500;color:var(--mute);margin-left:5px;letter-spacing:0}
+.fd{font-size:14px;color:var(--mute)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;margin-top:8px}
+.st svg{width:16px;height:16px;flex:none}
+.st.good{color:var(--good)}.st.warn,.st.mid{color:var(--warn)}
+
+/* 단계 */
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid}
+.steps li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:24px}
+.steps li::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:var(--rule)}
+.steps li:last-child::before{display:none}
+.steps li.past::before{background:var(--line)}
+.code{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;border:2px solid var(--rule);color:var(--mute);background:var(--bg);position:relative}
+.past .code{background:var(--line);border-color:var(--line);color:var(--bg)}
+.now .code{background:var(--coral);border-color:var(--coral);color:var(--navy);box-shadow:0 0 0 6px rgba(255,111,97,.22)}
+.steps h3{font-size:17px}
+.steps p{font-size:15px;color:var(--mute);margin-top:2px}
+.here{display:inline-block;font-size:13px;font-weight:700;color:var(--accink);margin-left:8px}
+.next h3{color:var(--mute)}
+.none{margin-top:18px;font-weight:600}
+@media(min-width:780px){
+ .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px}
+ .steps li{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:0}
+ .steps li::before{left:48px;right:-18px;top:23px;bottom:auto;width:auto;height:2px}
+ .here{display:block;margin:2px 0 0}
+}
+.jr{margin-top:36px;padding-top:22px;border-top:1px solid var(--rule)}
+.jr ol{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:14px 36px}
+.jr li{font-size:15.5px}
+.jr li span{display:block;font-size:13.5px;color:var(--mute)}
+.jr li:last-child{font-weight:700}
+
+/* 그래프 */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:40px 36px;margin-top:34px}
+.chart h3 small{font-weight:400;font-size:13px;color:var(--mute);margin-left:6px}
+.chart p{font-size:14.5px;color:var(--mute);margin:4px 0 6px}
+.cw{position:relative}
+.cw svg{display:block;width:100%;height:210px;touch-action:pan-y}
+.grid{stroke:var(--rule);stroke-width:1}
+.ax{fill:var(--mute);font-size:13px}
+.yr{font-weight:700}
+.bandn{fill:var(--wash)}
+.ref{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
+.rl{fill:var(--mute);font-size:13px}
+.ln{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pt{fill:var(--line);stroke:var(--bg);stroke-width:2}
+.pt.last{fill:var(--coral)}
+.vl{fill:var(--ink);font-size:14px;font-weight:700}
+.xh{stroke:var(--mute);stroke-width:1}
+.hit{fill:transparent}
+.tip{position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;padding:7px 11px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-100%)}
+.tip b{font-size:16px}
+.first{margin-top:26px;padding:18px 20px;border-radius:16px;background:var(--card);max-width:40em}
+details{margin-top:40px;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center}
+table{border-collapse:collapse;min-width:560px;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+
+/* 집에서 */
+.home{background:var(--navy);color:#fff}
+.home .sub{color:#c4cfee}
+.hm{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:34px;align-items:start}
+@media(min-width:780px){.hm{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}}
+.counter{background:#0c2b66;border-radius:24px;padding:26px 22px;text-align:center}
+.cn{display:flex;justify-content:center;gap:44px;font-size:14px;color:#c4cfee}
+.cn b{display:block;font-size:46px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+#tap{width:min(230px,68vw);aspect-ratio:1;border-radius:50%;border:0;background:var(--coral);color:var(--navy);font:inherit;font-size:21px;font-weight:800;line-height:1.35;margin:22px auto 6px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#tap.run{background:#fff}
+#tap:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){#tap:active{transform:none}}
+#res{font-size:17px;font-weight:600;min-height:1.6em;margin-top:14px}
+#res.good{color:#7fe08d}#res.warn{color:#ffd166}#res.bad{color:#ffa196}
+.hist{margin-top:18px;font-size:14px;color:#c4cfee;text-align:left;border-top:1px solid #23407f;padding-top:12px}
+.hist ol{margin:6px 0 0;padding-left:20px}
+.home h3{font-size:19px}
+.zones{display:flex;gap:2px;height:44px;border-radius:12px;overflow:hidden;margin:14px 0 14px}
+.zones div{display:flex;align-items:center;padding:0 10px;font-size:13.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.zl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15.5px}
+.zl b{display:inline-block;min-width:76px}
+.sos{margin-top:30px;padding-top:24px;border-top:1px solid #23407f}
+.care+.sos{margin-top:24px}
+.sos ul{margin:10px 0 0;padding-left:20px;display:grid;gap:4px;font-size:15.5px}
+.tel{display:inline-flex;align-items:center;min-height:52px;margin-top:16px;padding:0 24px;border-radius:999px;background:#fff;color:var(--navy);font-size:22px;font-weight:800;text-decoration:none;font-variant-numeric:tabular-nums}
+
+/* 끝 */
+.foot{background:var(--navy);color:#fff;border-top:1px solid #23407f}
+.fg{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:780px){.fg{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end}}
+.nx{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.nx li{background:#0c2b66;border-radius:999px;padding:6px 14px;font-size:15px}
+.due{margin-top:14px;color:#ffd166;font-weight:700}
+.addr{font-size:14.5px;color:#c4cfee;line-height:1.7}
+.addr img{height:50px;width:auto;display:block;margin-bottom:12px}
+.fine{font-size:13px;color:#93a4d4;margin-top:28px}
+.fine.own{color:#c9d4f2;font-weight:600}.fine.own+.fine{margin-top:6px}
+
+/* 링크 오류 */
+.err{min-height:100vh;background:var(--navy);color:#fff;display:grid;place-content:center;gap:16px;text-align:center;padding:40px 20px}
+.err img{height:64px;margin:0 auto}
+.err p{color:#c4cfee}
+</style>
+</head>
+<body>
+<div class="ex" role="note"><span><b>예시 화면이에요</b>가짜 환자 · 지어낸 수치</span><a href="/heart/">돌아가기</a></div>
+<div id="app"></div>
+<!-- 가짜 환자 자료: 이름·날짜·수치는 모두 지어낸 값. 실제 환자 자료를 넣지 말 것 -->
+<script>var DATA = {"id": "example", "name": "두유", "kind": "강아지", "next": "2027-03-11", "visits": [{"d": "2025-06-14", "stage": "B1", "wt": 4.3, "bp": 138, "vhs": 10.3, "lviddn": 1.55, "la": 1.45, "ev": 0.82}, {"d": "2025-12-13", "stage": "B1", "wt": 4.3, "bp": 142, "vhs": 10.5, "lviddn": 1.64, "la": 1.55, "ev": 0.9}, {"d": "2026-03-14", "stage": "B2", "wt": 4.2, "bp": 140, "vhs": 11.2, "lviddn": 1.76, "la": 1.7, "ev": 1.02}, {"d": "2026-06-13", "stage": "B2", "wt": 4.2, "bp": 136, "vhs": 11.3, "lviddn": 1.77, "la": 1.71, "ev": 1.04}, {"d": "2026-09-12", "stage": "B2", "wt": 4.2, "bp": 134, "vhs": 11.3, "lviddn": 1.77, "la": 1.72, "ev": 1.03}, {"d": "2026-12-10", "stage": "B2", "wt": 4.1, "bp": 136, "vhs": 11.4, "lviddn": 1.79, "la": 1.74, "ev": 1.06, "note": "지난 9월보다 심장이 아주 조금 커졌지만, 걱정할 만큼의 변화는 아니에요. 약은 지금처럼 하루 두 번 먹이고, 집에서 잘 때 호흡수만 꾸준히 봐 주세요. 3개월 뒤 같은 검사로 다시 확인할게요."}]};</script>
+<script>
+(function () {
+'use strict';
+const D = window.DATA;
+const LOGO = 'data:image/png;base64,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';
+const H = {name:'24시 폴동물병원', tel:'031-717-7558', href:'tel:0317177558', addr:'분당 정자동 · 성남대로 385', way:'정자역 5번 출구 도보 5분 · 무료 주차'};
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+if (!D || !Array.isArray(D.visits) || !D.visits.length) {
+  document.title = H.name + ' · 심장 검진 기록';
+  app.innerHTML = `<main class="err"><img src="${LOGO}" alt="${H.name}"><h2>기록을 찾을 수 없어요</h2><p>링크가 끝까지 복사되지 않았거나 바뀌었을 수 있어요.<br>병원으로 연락 주시면 새 링크를 보내 드릴게요.</p><p><a class="tel" href="${H.href}" target="_top">${H.tel}</a></p></main>`;
+  return;
+}
+
+const CAT = D.kind === '고양이';
+const NAME = esc(D.name || '우리 아이');
+const V = D.visits.slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+const last = V[V.length - 1];
+const has = x => typeof x === 'number' && isFinite(x);
+const T = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).getTime(); };
+const fmtD = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
+const fmtM = d => { const [y, m] = d.split('-').map(Number); return `${y}년 ${m}월`; };
+const iso = t => { const x = new Date(t); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+const fmt = (v, m) => m.dec === 'a' ? String(+v.toFixed(2)) : v.toFixed(m.dec);
+const code = s => { const x = String(s || '').match(/\b(B1|B2|A|C|D)\b/); return x ? x[1] : ''; };
+
+/* ---- 항목 ---- */
+const M = CAT ? [
+ {k:'wt', name:'체중', tech:'kg', short:'체중(kg)', unit:'kg', dec:'a', fig:1, note:'살이 갑자기 빠지면 컨디션이 떨어진 신호일 수 있어 함께 봐요.'},
+ {k:'bp', name:'혈압', tech:'수축기 · mmHg', short:'혈압(mmHg)', unit:'mmHg', dec:0, ref:140, lt:1, mid:160, midTxt:'경계 수치예요', hi:'높아요', top:180, topTxt:'많이 높아요', fig:1, note:'수축기 혈압이에요. 140 미만이 정상이고, 혈압이 높으면 심장 벽이 더 두꺼워질 수 있어 함께 봐요.'},
+ {k:'maxw', name:'심장 벽 두께', tech:'가장 두꺼운 곳 · 심장초음파', short:'벽 두께(mm)', unit:'mm', dec:1, ref:5.8, lt:1, mid:6.3, midTxt:'경계(회색지대)', hi:'기준보다 두꺼워요', fig:1, note:'심장 근육 벽의 두께예요. 비대성 심근병증이면 벽이 두꺼워지고 안쪽 공간이 좁아져요.'},
+ {k:'la', name:'좌심방 크기', tech:'LA/Ao · 심장초음파', short:'좌심방(LA/Ao)', unit:'배', dec:2, ref:1.6, lt:1, hi:'기준보다 커요', fig:1, note:'좌심방이 대동맥보다 몇 배 큰지 잰 값이에요. 커질수록 혈전·심부전 위험이 높아져 가장 중요하게 봐요.'},
+ {k:'lad', name:'좌심방 지름', tech:'LAd · 심장초음파', short:'좌심방 지름(mm)', unit:'mm', dec:1, ref:16, lt:1, hi:'기준보다 커요', fig:1, note:'좌심방의 지름이에요. 좌심방 크기를 다른 방법으로 한 번 더 확인해요.'}
+] : [
+ {k:'wt', name:'체중', tech:'kg', short:'체중(kg)', unit:'kg', dec:'a', fig:1, note:'심장병이 진행되면 근육이 빠져 살이 줄 수 있어 함께 봐요.'},
+ {k:'bp', name:'혈압', tech:'수축기 · mmHg', short:'혈압(mmHg)', unit:'mmHg', dec:0, ref:140, lt:1, mid:160, midTxt:'경계 수치예요', hi:'높아요', top:180, topTxt:'많이 높아요', fig:1, note:'수축기 혈압이에요. 140 미만이 정상이고, 혈압이 높으면 새는 피가 더 많아져요.'},
+ {k:'vhs', name:'심장 크기', tech:'VHS · 흉부 X-ray', short:'심장 크기(VHS)', unit:'', dec:1, ref:10.5, hi:'기준보다 커요', fig:1, note:'X-ray에서 심장 크기를 척추뼈 길이와 견준 값이에요.'},
+ {k:'lviddn', name:'좌심실 크기', tech:'LVIDDN · 심장초음파', short:'좌심실(LVIDDN)', unit:'', dec:2, ref:1.7, lt:1, hi:'기준보다 커요', fig:1, note:'몸무게에 맞춰 보정한 좌심실 크기예요. 1.7을 넘으면 심장이 늘어난 것으로 봐요.'},
+ {k:'la', name:'좌심방 크기', tech:'LA/Ao · 심장초음파', short:'좌심방(LA/Ao)', unit:'배', dec:2, ref:1.6, lt:1, hi:'기준보다 커요', fig:1, note:'좌심방이 대동맥보다 몇 배 큰지 잰 값이에요. 피가 거꾸로 새면 가장 먼저 커지는 곳이에요.'},
+ {k:'ev', name:'좌심방 압력 신호', tech:'E-vel · 심장초음파 (m/s)', short:'E-vel(m/s)', unit:'m/s', dec:2, ref:1.2, lt:1, mid:1.4, midTxt:'조금 높아요', hi:'높아요 · 폐에 물이 찰 위험', fig:1, note:'좌심방에서 좌심실로 피가 들어가는 속도예요. 1.2 미만이 정상이고, 1.4를 넘으면 폐에 물이 찰 위험이 커져요.'}
+];
+
+/* ---- 병의 단계 ---- */
+const ST = CAT ? [
+ {c:'A', t:'소인이 있어요', d:'걸리기 쉬운 품종이거나 가족력이 있지만 아직 병은 없어요.'},
+ {c:'B1', t:'벽이 두꺼워졌어요', d:'심장 벽은 두꺼워졌지만 좌심방은 정상이거나 조금 커진 정도예요. 6개월마다 검사해요.'},
+ {c:'B2', t:'좌심방이 커졌어요', d:'혈전·심부전 위험이 높아져 예방약을 함께 고민해요. 1~3개월마다 검사해요.'},
+ {c:'C', t:'심부전·혈전이 왔어요', d:'폐에 물이 찼거나 혈전이 생긴 적이 있어요. 상태에 따라 1주~2개월마다 봐요.'},
+ {c:'D', t:'조절이 어려워요', d:'약을 써도 증상이 남아 집중 치료가 필요해요. 상태에 따라 검진 날짜를 정해요.'}
+] : [
+ {c:'A', t:'위험이 있어요', d:'작은 개에게 잘 생기는 병이에요. 아직 병은 없어요.'},
+ {c:'B1', t:'잡음만 있어요', d:'판막 잡음은 들리지만 심장 크기는 정상이에요. 6개월마다 검사해요.'},
+ {c:'B2', t:'심장이 커졌어요', d:'약을 시작할 때인지 함께 정해요. 1~3개월마다 검사해요.'},
+ {c:'C', t:'심부전이 왔어요', d:'심장 때문에 폐나 배에 물이 찬 적이 있어요. 상태에 따라 1주~2개월마다 봐요.'},
+ {c:'D', t:'조절이 어려워요', d:'약을 써도 증상이 남아 집중 치료가 필요해요. 상태에 따라 검진 날짜를 정해요.'}
+];
+const NON = !CAT && /MMVD 아님/.test(last.stage || '');   // 개 판독지 '주 질환'이 MMVD가 아닐 때
+const cur = NON ? '' : code(last.stage), ci = ST.findIndex(s => s.c === cur);
+const hcmTxt = h => /정상/.test(h || '') ? '심장 벽 두께는 정상이에요' : /회색|경계/.test(h || '') ? '벽 두께가 경계 수치예요' : /비대|있음/.test(h || '') ? '심장 벽이 두꺼워요' : '심장 상태를 지켜보고 있어요';
+const chip = NON ? `<b>심장 검진</b>심장 상태를 지켜보고 있어요` : ci >= 0 ? `<b>${cur} 단계</b>${ST[ci].t}` : `<b>정기 검진</b>${CAT ? hcmTxt(last.hcm) : '심장 상태를 지켜보고 있어요'}`;
+
+/* ---- 지난번과 비교 ---- */
+const prevOf = (m, j) => { for (let i = j - 1; i >= 0; i--) if (has(V[i][m.k])) return V[i]; return null; };
+const chg = (m, a, b) => { const d = +(a - b).toFixed(m.dec === 'a' ? 2 : m.dec); return d === 0 ? '지난번과 같아요' : `지난번보다 ${d > 0 ? '+' : '−'}${fmt(Math.abs(d), m)}`; };
+const IC = {
+ good:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7" style="stroke:var(--bg)" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ mid:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path d="M4.5 8h7" style="stroke:var(--bg)" stroke-width="2" stroke-linecap="round"/></svg>',
+ warn:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15.5 14.5H.5z" fill="currentColor"/><path d="M8 6v3.8" style="stroke:var(--bg)" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="12" r="1.05" style="fill:var(--bg)"/></svg>'
+};
+const judge = (m, v) => {
+  if (m.ref == null) return null;
+  if (m.lt ? v < m.ref : v <= m.ref) return ['good', '기준 안이에요'];
+  if (m.mid != null && v < m.mid) return ['mid', m.midTxt];
+  if (m.top != null && v >= m.top) return ['warn', m.topTxt];
+  return ['warn', m.hi];
+};
+const stat = (m, v) => { const g = judge(m, v); return g ? `<div class="st ${g[0]}">${IC[g[0]]}${g[1]}</div>` : ''; };
+
+/* ---- 지나온 길 ---- */
+const J = [];
+V.forEach((v, i) => {
+  const c = code(v.stage), pc = i ? code(V[i - 1].stage) : '';
+  if (i === 0) J.push([fmtM(v.d), '첫 심장 검진' + (c ? ` · ${c} 단계` : '')]);
+  else if (c && c !== pc) J.push([fmtM(v.d), pc ? `${pc} → ${c} 단계` : `${c} 단계`]);
+});
+if (V.length > 1 && J[J.length - 1][0] !== fmtM(last.d)) J.push([fmtM(last.d), '최근 검진' + (cur ? ` · ${cur} 단계` : '')]);
+
+/* ---- 다음 검진 ---- */
+// 날짜가 저장돼 있지 않을 때만 쓰는 기본 간격 · D 단계와 'MMVD 아님'은 병원이 상태를 보고 정함
+const months = NON || cur === 'D' ? 0 : ({A:12, B1:6, B2:2, C:1}[cur] || 12);
+let nx = D.next || last.next;   // 환자목록 H열(병원에서 고친 날짜)이 먼저
+if (!nx && months) { const x = new Date(T(last.d)); x.setMonth(x.getMonth() + months); nx = iso(x); }
+const [ny, nm, nd] = nx ? nx.split('-').map(Number) : [0, 0, 0];
+const part = nd <= 10 ? '초순' : nd <= 20 ? '중순' : '하순';
+const today = last.d;   // 예시: 시간이 지나도 '검진 받을 때가 됐어요'로 바뀌지 않게
+const overdue = !!nx && nx < today;
+
+/* ---- 그림 ---- */
+const HEART_DOG = `<svg viewBox="40 4 330 324" role="img" aria-label="개의 심장 단면 그림. 이첨판이 꼭 닫히지 않아 좌심실의 피가 좌심방으로 거꾸로 새는 모습">
+<defs><clipPath id="hb"><path d="M70 120C66 80 110 62 150 70C175 74 190 80 205 78C250 70 300 90 302 140C305 200 262 255 228 290C216 302 200 302 190 292C130 240 76 185 70 120Z"/></clipPath>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d92f25"/></marker></defs>
+<ellipse cx="192" cy="314" rx="106" ry="9" fill="#01102b"/>
+<path d="M118 112V30" stroke="#8fa6e6" stroke-width="20" stroke-linecap="round" fill="none"/>
+<path d="M170 96C162 60 136 46 106 54" stroke="#f08a7c" stroke-width="22" stroke-linecap="round" fill="none"/>
+<path d="M200 92C196 42 216 22 246 22C272 22 288 38 290 60" stroke="#ff9d90" stroke-width="26" stroke-linecap="round" fill="none"/>
+<path d="M70 120C66 80 110 62 150 70C175 74 190 80 205 78C250 70 300 90 302 140C305 200 262 255 228 290C216 302 200 302 190 292C130 240 76 185 70 120Z" fill="#ffb3a7"/>
+<g clip-path="url(#hb)"><ellipse cx="322" cy="252" rx="132" ry="150" fill="#f59a8d"/></g>
+<path d="M82 132C76 96 104 78 146 80" stroke="#ffe1db" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="#fff4f1"><ellipse cx="126" cy="122" rx="38" ry="30"/><path d="M100 170C122 160 168 160 180 170C184 210 192 246 200 270C162 244 118 212 100 170Z"/><ellipse cx="246" cy="122" rx="42" ry="34"/><path d="M204 168C224 160 272 158 286 166C284 206 258 246 222 274C214 240 208 204 204 168Z"/></g>
+<path d="M104 160Q116 172 130 168M176 160Q164 172 150 168" stroke="#e98476" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M212 158Q224 172 236 170M282 158Q270 172 258 170" stroke="#c4372c" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g class="jet" stroke="#d92f25" fill="none" stroke-linecap="round" marker-end="url(#ah)"><path d="M247 202C247 188 248 178 247 164C246 150 240 142 230 136" stroke-width="5"/><path d="M250 166C254 152 262 144 272 140" stroke-width="3.5"/></g>
+<g fill="#021a43" font-size="15" font-weight="700" text-anchor="middle"><text x="126" y="127">우심방</text><text x="153" y="210">우심실</text><text x="246" y="112">좌심방</text><text x="239" y="232">좌심실</text></g>
+<path d="M264 172L314 196" stroke="#fff" stroke-width="1.5"/><text x="318" y="203" fill="#fff" font-size="15" font-weight="700">이첨판</text>
+</svg>`;
+const HEART_CAT = `<svg viewBox="40 4 330 324" role="img" aria-label="고양이의 심장 단면 그림. 좌심실 근육 벽이 두꺼워져 안쪽 공간이 좁아지고 좌심방이 커진 모습">
+<defs><clipPath id="hb"><path d="M70 120C66 80 110 62 150 70C175 74 190 80 205 78C250 70 300 90 302 140C305 200 262 255 228 290C216 302 200 302 190 292C130 240 76 185 70 120Z"/></clipPath></defs>
+<ellipse cx="192" cy="314" rx="106" ry="9" fill="#01102b"/>
+<path d="M118 112V30" stroke="#8fa6e6" stroke-width="20" stroke-linecap="round" fill="none"/>
+<path d="M170 96C162 60 136 46 106 54" stroke="#f08a7c" stroke-width="22" stroke-linecap="round" fill="none"/>
+<path d="M200 92C196 42 216 22 246 22C272 22 288 38 290 60" stroke="#ff9d90" stroke-width="26" stroke-linecap="round" fill="none"/>
+<path d="M70 120C66 80 110 62 150 70C175 74 190 80 205 78C250 70 300 90 302 140C305 200 262 255 228 290C216 302 200 302 190 292C130 240 76 185 70 120Z" fill="#ffb3a7"/>
+<g clip-path="url(#hb)"><ellipse cx="322" cy="252" rx="132" ry="150" fill="#f59a8d"/></g>
+<path d="M82 132C76 96 104 78 146 80" stroke="#ffe1db" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="#fff4f1"><ellipse cx="126" cy="122" rx="38" ry="30"/><path d="M100 170C122 160 168 160 180 170C184 210 192 246 200 270C162 244 118 212 100 170Z"/><ellipse cx="248" cy="116" rx="48" ry="38"/><path d="M228 178C238 173 256 173 264 178C262 204 252 228 238 246C233 224 230 200 228 178Z"/></g>
+<path d="M104 160Q116 172 130 168M176 160Q164 172 150 168" stroke="#e98476" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M222 156Q232 168 240 170M276 156Q266 168 254 170" stroke="#c4372c" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g fill="#021a43" font-size="15" font-weight="700" text-anchor="middle"><text x="126" y="127">우심방</text><text x="153" y="210">우심실</text><text x="248" y="110">좌심방</text><text x="246" y="208" font-size="13">좌심실</text></g>
+<path d="M276 222L300 258" stroke="#fff" stroke-width="1.5"/><circle cx="276" cy="222" r="3.5" fill="#fff"/>
+<text x="262" y="280" fill="#fff" font-size="15" font-weight="700">두꺼워진 벽</text>
+</svg>`;
+const HEART_PLAIN = HEART_DOG.replace(/<g class="jet"[\s\S]*?<\/g>/, '').replace(/<path d="M264 172L314 196"[^>]*\/><text[^>]*>이첨판<\/text>/, '')
+  .replace(/aria-label="[^"]*"/, 'aria-label="개의 심장 단면 그림. 우심방·우심실·좌심방·좌심실 네 방"');
+const CAPTION = NON
+  ? '<b>심장의 네 방</b> — 오른쪽(우심방·우심실)은 몸을 돌고 온 피를 폐로 보내고, 왼쪽(좌심방·좌심실)은 폐에서 온 피를 온몸으로 보내요. 어디가 어떤지는 위의 병원 설명을 봐 주세요.'
+  : CAT
+  ? '<b>비대성 심근병증</b> — 좌심실 근육 벽이 두꺼워져 안쪽 공간이 좁아져요. 피를 받아들이기 힘들어지면 좌심방이 커지고, 심하면 혈전이 생길 수 있어요.'
+  : '<b>이첨판 폐쇄부전증</b> — 좌심방과 좌심실 사이의 문(이첨판)이 꼭 닫히지 않아, 심장이 뛸 때마다 피가 좌심방으로 거꾸로 새요(빨간 화살표). 그래서 좌심방이 조금씩 커져요.';
+
+const SOS = CAT
+  ? ['입을 벌리고 숨을 쉬거나 배로 숨을 쉬어요', '뒷다리를 갑자기 못 쓰거나 끌고, 아파서 울어요', '숨어서 나오지 않고 밥을 먹지 않아요', '잇몸이나 혀가 파랗거나 하얘요']
+  : ['쉬고 있는데도 숨이 가쁘거나 배로 숨을 쉬어요', '잇몸이나 혀가 파랗거나 하얘요', '갑자기 쓰러졌어요', '배가 갑자기 불러요', '밤새 기침을 하거나 밥을 먹지 않아요'];
+const CARE = CAT
+  ? ['약은 매일 같은 시간에 주시고, 마음대로 끊지 마세요.', '이사·낯선 손님·이동 같은 스트레스를 줄여 주세요.', '밥·물 먹는 양과 화장실을 평소처럼 하는지 봐 주세요.', '다른 병원에서 마취하거나 수액을 맞을 때는 심장병이 있다고 꼭 말해 주세요.']
+  : ['약은 매일 같은 시간에 주시고, 마음대로 끊거나 줄이지 마세요.', '짠 간식과 사람 음식은 줄여 주세요.', '산책은 평소처럼 하되 숨이 차면 쉬게 하고, 더운 날과 심한 흥분은 피해 주세요.', '다른 병원에서 마취하거나 수액을 맞을 때는 심장병이 있다고 꼭 말해 주세요.'];
+const NEXT_ITEMS = CAT ? ['심장초음파', '혈압'] : ['심장초음파', '흉부 X-ray', '혈압'];
+
+/* ---- 화면 ---- */
+const figM = M.filter(m => m.fig && has(last[m.k]));
+const chartM = M.filter(m => V.filter(v => has(v[m.k])).length >= 2);
+const leadTxt = last.note ? esc(last.note) : esc((ci >= 0 ? ST[ci].d : (CAT ? hcmTxt(last.hcm) + '. ' : '') + '정기 검진으로 변화를 지켜봐요.') + ' 아래에서 검진 때마다 바뀐 수치를 보실 수 있어요.');
+
+document.title = `[예시] ${D.name}의 심장 건강 기록 · ${H.name}`;
+app.innerHTML = `
+<header class="band hero"><div class="wrap">
+ <div class="brand"><img src="${LOGO}" alt="폴 동물병원 로고"><span>${H.name}<br>보호자님께 드리는 진료 기록</span></div>
+ <div class="hg"><div>
+  <h1>${NAME}의 심장 기록</h1>
+  <p class="meta">${CAT ? '고양이' : '강아지'}${has(last.wt) ? ' · ' + fmt(last.wt, {dec:'a'}) + 'kg' : ''}</p>
+  <div class="chip">${chip}</div>
+  <p class="upd">마지막 검진 ${fmtD(last.d)} · 심장 검진 ${V.length}번째</p>
+ </div>
+ <figure class="heart">${CAT ? HEART_CAT : NON ? HEART_PLAIN : HEART_DOG}<figcaption>${CAPTION}</figcaption></figure></div>
+</div></header>
+<nav class="toc scroll" aria-label="바로 가기"><a href="#result">검진 결과</a>${NON ? '' : '<a href="#stage">병의 단계</a>'}<a href="#trend">수치 변화</a><a href="#home">집에서</a><a href="#next">다음 검진</a></nav>
+<section class="band" id="result"><div class="wrap">
+ <h2>${(() => { const [, m, d] = last.d.split('-').map(Number); return `${m}월 ${d}일 검진 결과`; })()}</h2>
+ ${last.note ? `<div class="note"><p class="who">담당 수의사가 드리는 말씀</p><p class="lead">${leadTxt}</p></div>` : `<p class="lead">${leadTxt}</p>`}
+ <div class="figs" style="--n:${Math.max(figM.length, 1)}">${figM.map(m => { const v = last[m.k], p = prevOf(m, V.length - 1); return `<div class="fig"><div class="fl">${m.name}<small>${m.tech}</small></div><div class="fv">${fmt(v, m)}${m.unit ? `<span>${m.unit}</span>` : ''}</div><div class="fd">${p ? chg(m, v, p[m.k]) : '첫 측정이에요'}</div>${stat(m, v)}</div>`; }).join('')}</div>
+</div></section>
+${NON ? '' : `<section class="band" id="stage" style="padding-top:0"><div class="wrap">
+ <h2>병은 이렇게 진행돼요</h2>
+ <p class="sub">${CAT ? '비대성 심근병증은 고양이에게 가장 흔한 심장병이에요. 천천히 진행되는 경우가 많고, 단계에 맞춰 검진 간격과 약을 정해요.' : '이첨판 폐쇄부전증은 몇 년에 걸쳐 천천히 진행돼요. 단계에 맞춰 약과 검진 간격을 정해요.'}</p>
+ <ol class="steps">${ST.map((s, i) => `<li class="${ci < 0 ? 'next' : i < ci ? 'past' : i === ci ? 'now' : 'next'}"><div class="code">${s.c}</div><div><h3>${s.t}${i === ci ? '<span class="here">지금 여기예요</span>' : ''}</h3><p>${s.d}</p></div></li>`).join('')}</ol>
+ ${ci < 0 ? `<p class="none">${CAT ? hcmTxt(last.hcm) : '지금은 단계에 해당하지 않아요'} · 정기 검진으로 지켜봐요.</p>` : ''}
+ <div class="jr"><h3>${NAME}의 지나온 길</h3><ol>${J.slice(-5).map(j => `<li><span>${j[0]}</span>${esc(j[1])}</li>`).join('')}</ol></div>
+</div></section>`}
+<section class="band" id="trend" style="padding-top:0"><div class="wrap">
+ <h2>${chartM.length ? '검진 때마다 이렇게 변했어요' : '오늘 잰 수치예요'}</h2>
+ ${chartM.length ? `<p class="sub">옅게 칠한 칸이 기준 범위예요. 그래프를 누르면 그날 수치가 보여요.</p><div class="charts">${chartM.map((m, i) => `<article class="chart"><h3>${m.name}<small>${m.tech}</small></h3><p>${m.note}</p><div class="cw"><svg id="c${i}" role="img" aria-label="${m.name} 검진별 변화"></svg><div class="tip" id="t${i}" hidden></div></div></article>`).join('')}</div>`
+   : `<p class="first">오늘이 첫 심장 검진이에요. 오늘 잰 수치가 앞으로 비교할 기준이 되고, 다음 검진부터 그래프로 변화를 보여 드려요.</p>`}
+ <details${chartM.length ? '' : ' open'}><summary>숫자 표로 보기</summary><div class="scroll"><table>
+  <thead><tr><th>검진일</th><th>단계</th>${M.map(m => `<th>${m.short}</th>`).join('')}</tr></thead>
+  <tbody>${V.slice().reverse().map(v => `<tr><td>${esc(fmtD(v.d))}</td><td>${esc(code(v.stage) || (CAT && v.hcm ? v.hcm : '–'))}</td>${M.map(m => `<td>${has(v[m.k]) ? esc(fmt(v[m.k], m)) : '–'}</td>`).join('')}</tr>`).join('')}</tbody>
+ </table></div></details>
+</div></section>
+<section class="band home" id="home"><div class="wrap">
+ <h2>집에서 잘 때 호흡수를 재 주세요</h2>
+ <p class="sub">심장병이 나빠질 때 가장 먼저 보이는 신호는 잘 때 숨이 빨라지는 거예요.${CAT ? ' 고양이는 기침보다 숨이 빨라지는 걸로 먼저 알 수 있어요.' : ''} 일주일에 2~3번, 푹 잠들었을 때 재 주세요.</p>
+ <div class="hm">
+  <div class="counter">
+   <div class="cn"><div>남은 시간<b id="secs">30</b></div><div>숨 쉰 횟수<b id="cnt">0</b></div></div>
+   <button id="tap" type="button">탭해서<br>시작</button>
+   <p id="res" aria-live="polite">가슴이 한 번 올라갔다 내려오면 1번이에요.</p>
+   <div class="hist" id="hw" hidden>최근 잰 기록 (이 휴대폰에만 저장돼요)<ol id="hist"></ol></div>
+  </div>
+  <div>
+   <h3>분당 호흡수 기준</h3>
+   <div class="zones" aria-hidden="true"><div style="width:50%;background:#53c556">30 미만</div><div style="width:17%;background:#fbb315">30~39</div><div style="width:33%;background:#ff8f80">40 이상</div></div>
+   <ul class="zl"><li><b>30회 미만</b>정상이에요.</li><li><b>30~39회</b>쉬게 한 뒤 다시 재 보세요. 이틀 넘게 계속되면 병원에 알려 주세요.</li><li><b>40회 이상</b>바로 연락 주세요.</li></ul>
+   <div class="sos care"><h3>평소에 이렇게 지켜 주세요</h3><ul>${CARE.map(s => `<li>${s}</li>`).join('')}</ul></div>
+   <div class="sos"><h3>이럴 땐 바로 오세요 · 24시간 진료</h3><ul>${SOS.map(s => `<li>${s}</li>`).join('')}</ul>
+    <a class="tel" href="${H.href}" target="_top">${H.tel}</a></div>
+  </div>
+ </div>
+</div></section>
+<footer class="band foot" id="next">
+ <div class="wrap fg"><div>
+  ${!nx ? `<h2>다음 검진은 상태를 보며 병원에서 알려 드려요</h2>` : overdue ? `<h2>검진 받을 때가 됐어요</h2><p class="due">${ny}년 ${nm}월 ${part}에 다시 보기로 했어요. 편하실 때 전화로 예약해 주세요.</p>` : `<h2>다음 검진은 ${ny}년 ${nm}월 ${part}이에요</h2>`}
+  <ul class="nx">${NEXT_ITEMS.map(x => `<li>${x}</li>`).join('')}</ul>
+  <a class="back" href="/heart/">심장 진료 안내로 돌아가기</a>
+ </div>
+ <div class="addr"><img src="${LOGO}" alt="">${H.name} · ${H.tel}<br>${H.addr}<br>${H.way}</div></div>
+ <p class="wrap fine own">ⓒ 이 자료는 24시 폴동물병원에서 만들었어요. 임의로 수정하거나 배포하는 것은 금지됩니다.</p>
+ <p class="wrap fine">이 화면은 가짜 환자로 만든 예시예요. 실제 기록 링크는 병원에서 새 검사를 저장하면 저절로 바뀌어요. 아이마다 상태와 치료가 달라요. 궁금한 점은 진료 때 물어봐 주세요.</p>
+</footer>`;
+
+/* 바로 가기 (페이지 안에서만 움직이게) */
+document.querySelectorAll('nav.toc a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+}));
+
+/* ---- 그래프 ---- */
+function nice(lo, hi) { const raw = (hi - lo) / 4, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= raw - 1e-12), a = Math.floor(lo / s + 1e-9) * s, b = Math.ceil(hi / s - 1e-9) * s, t = []; for (let v = a; v <= b + s / 2; v += s) t.push(+v.toFixed(6)); return {a, b, t}; }
+const tickTxt = v => Number.isInteger(v) ? v.toLocaleString('ko-KR') : String(+v.toFixed(2));
+const S = [];
+function draw(i) {
+  const m = chartM[i], svg = document.getElementById('c' + i), W = svg.clientWidth; if (!W) return;
+  const Hh = 210, P = {l:44, r:20, t:30, b:46};
+  const pv = V.filter(v => has(v[m.k]));
+  svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  const xa = T(pv[0].d), xb = T(pv[pv.length - 1].d), X = t => P.l + (t - xa) / ((xb - xa) || 1) * (W - P.l - P.r);
+  const vals = pv.map(v => v[m.k]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (m.ref != null) { lo = Math.min(lo, m.ref); hi = Math.max(hi, m.ref); }
+  const sp = (hi - lo) || Math.abs(hi) * .1 || 1; lo -= sp * .25; hi += sp * .2;
+  if (m.ref != null && (m.ref - lo) / (hi - lo) < .22) lo = m.ref - .22 * (hi - m.ref) / .78;
+  if (lo < 0 && Math.min(...vals) >= 0) lo = 0;
+  const n = nice(lo, hi); lo = n.a; hi = n.b;
+  const Y = v => P.t + (hi - v) / (hi - lo) * (Hh - P.t - P.b);
+  let g = '';
+  if (m.ref != null) g += `<rect class="bandn" x="${P.l}" y="${Y(m.ref)}" width="${W - P.l - P.r}" height="${Math.max(0, Y(lo) - Y(m.ref))}"/>`;
+  n.t.forEach(v => { const y = Y(v); g += `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"/><text class="ax" x="${P.l - 8}" y="${y + 4.5}" text-anchor="end">${tickTxt(v)}</text>`; });
+  if (m.ref != null) { const y = Y(m.ref); g += `<line class="ref" x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"/><text class="rl" x="${P.l + 8}" y="${Y(lo) - 8}">기준 · ${m.ref.toLocaleString('ko-KR')} ${m.lt ? '미만' : '이하'}</text>`; }
+  let lx = -99;
+  pv.forEach((v, j) => {
+    const [yy, mo] = v.d.split('-').map(Number), x = X(T(v.d)), an = j === 0 ? 'start' : j === pv.length - 1 ? 'end' : 'middle';
+    const must = j === 0 || j === pv.length - 1;
+    if (!must && (x - lx < 40 || X(T(pv[pv.length - 1].d)) - x < 40)) return;
+    lx = x;
+    g += `<text class="ax" x="${x}" y="${Hh - P.b + 19}" text-anchor="${an}">${mo}월</text>`;
+    if (j === 0 || yy !== +pv[j - 1].d.slice(0, 4)) g += `<text class="ax yr" x="${x}" y="${Hh - P.b + 37}" text-anchor="${an}">${yy}</text>`;
+  });
+  const pts = pv.map(v => [X(T(v.d)), Y(v[m.k])]);
+  g += `<path class="ln" d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}"/>`;
+  g += `<line class="xh" x1="-20" x2="-20" y1="${P.t}" y2="${Hh - P.b}"/>`;
+  pts.forEach((p, j) => { const L = j === pts.length - 1; g += `<circle class="pt${L ? ' last' : ''}" cx="${p[0]}" cy="${p[1]}" r="${L ? 6 : 4.5}"/>`; });
+  const lp = pts[pts.length - 1], below = pv[pv.length - 2][m.k] > pv[pv.length - 1][m.k];
+  g += `<text class="vl" x="${lp[0]}" y="${below ? lp[1] + 24 : lp[1] - 13}" text-anchor="end">${fmt(pv[pv.length - 1][m.k], m)}</text>`;
+  g += `<rect class="hit" x="0" y="0" width="${W}" height="${Hh}"/>`;
+  svg.innerHTML = g; S[i] = {pts, W, pv};
+}
+function show(i, e) {
+  const s = S[i]; if (!s) return;
+  const svg = document.getElementById('c' + i), r = svg.getBoundingClientRect(), x = e.clientX - r.left;
+  let j = 0, bd = 1e9; s.pts.forEach((p, k) => { const d = Math.abs(p[0] - x); if (d < bd) { bd = d; j = k; } });
+  const p = s.pts[j], m = chartM[i], v = s.pv[j], xh = svg.querySelector('.xh');
+  xh.setAttribute('x1', p[0]); xh.setAttribute('x2', p[0]);
+  svg.querySelectorAll('.pt').forEach((c, k) => c.setAttribute('r', k === j ? 7.5 : (k === s.pts.length - 1 ? 6 : 4.5)));
+  const tip = document.getElementById('t' + i), a = document.createElement('span'), b = document.createElement('b');
+  a.textContent = fmtD(v.d); b.textContent = fmt(v[m.k], m) + (m.unit ? ' ' + m.unit : '');
+  tip.replaceChildren(a, document.createElement('br'), b);
+  if (j > 0) { const c = document.createElement('span'); c.textContent = ' · ' + chg(m, v[m.k], s.pv[j - 1][m.k]); tip.append(c); }
+  tip.hidden = false;
+  const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(p[0], tw / 2 + 2), s.W - tw / 2 - 2) + 'px'; tip.style.top = (p[1] - 14) + 'px';
+}
+function hide(i) { const svg = document.getElementById('c' + i), s = S[i]; document.getElementById('t' + i).hidden = true; const xh = svg.querySelector('.xh'); if (xh) { xh.setAttribute('x1', -20); xh.setAttribute('x2', -20); } if (s) svg.querySelectorAll('.pt').forEach((c, k) => c.setAttribute('r', k === s.pts.length - 1 ? 6 : 4.5)); }
+chartM.forEach((m, i) => {
+  const svg = document.getElementById('c' + i);
+  svg.addEventListener('pointermove', e => show(i, e)); svg.addEventListener('pointerdown', e => show(i, e));
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(i); });
+});
+const redraw = () => chartM.forEach((m, i) => { hide(i); draw(i); });
+if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => redraw()); chartM.forEach((m, i) => ro.observe(document.getElementById('c' + i))); }
+else { window.addEventListener('resize', redraw); redraw(); }
+
+/* ---- 호흡수 타이머 ---- */
+const $ = s => document.querySelector(s);
+const tap = $('#tap'), secs = $('#secs'), cnt = $('#cnt'), res = $('#res'), hist = $('#hist'), hw = $('#hw');
+let n = 0, end = 0, timer = null, lock = 0;
+const load = () => [], save = () => {};   // 예시: 잰 기록을 저장하지 않음
+function renderHist() { const a = load(); hist.replaceChildren(...a.slice(0, 5).map(r => { const li = document.createElement('li'); li.textContent = `${r.t} · 분당 ${r.r}회`; return li; })); hw.hidden = !a.length; }
+const verdict = r => r < 30 ? ['good', '정상 범위예요.'] : r < 40 ? ['warn', '조금 빨라요. 다시 재 보고, 계속 30회가 넘으면 병원에 알려 주세요.'] : ['bad', '빨라요. 지금 바로 병원에 연락 주세요.'];
+function tick() { const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); secs.textContent = left; if (left <= 0) finish(); }
+function finish() {
+  clearInterval(timer); timer = null; lock = Date.now() + 1500;
+  tap.classList.remove('run'); tap.innerHTML = '다시<br>재기';
+  const r = n * 2, [c, t] = verdict(r); res.className = c; res.textContent = `분당 ${r}회 · ${t}`;
+  const a = load(); a.unshift({t: new Date().toLocaleString('ko-KR', {month:'long', day:'numeric', hour:'numeric', minute:'2-digit'}), r}); save(a.slice(0, 20)); renderHist();
+}
+tap.addEventListener('click', () => {
+  if (timer) { n++; cnt.textContent = n; return; }
+  if (Date.now() < lock) return;
+  n = 0; cnt.textContent = 0; res.className = ''; res.textContent = '숨 쉴 때마다 동그라미를 눌러 주세요.';
+  tap.classList.add('run'); tap.innerHTML = '숨 1번<br>탭';
+  end = Date.now() + 30000; tick(); timer = setInterval(tick, 250);
+});
+renderHist();
+})();
+</script>
+<!-- 네이버 광고 전환추적 (wcs.trans) · 공통키 s_859375249a1 · 광고계정 1732929 와 혼용 금지 -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+(function(){
+  if (!window.wcs) return;
+  if (location.hostname !== "paulah.co.kr") return;  /* 미리보기·테스트 주소에서는 수집 안 함 */
+  if (!window.wcs_add) window.wcs_add = {};
+  window.wcs_add["wa"] = "s_859375249a1";
+  wcs.inflow("paulah.co.kr");
+  wcs_do();                                   /* 페이지뷰: 로드당 1회 */
+  var MAP = [
+    {sel:'a[href^="tel:"]',         type:"custom001"},  /* 전화 버튼 클릭 */
+    {sel:'a[href*="pf.kakao.com"]', type:"custom002"},  /* 카카오 상담 이동 */
+    {sel:'a[href*="naver.me"]',     type:"custom003"}   /* 네이버 예약 이동 */
+  ];
+  var last = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a || a.hasAttribute("data-wcs-skip")) return;   /* 진료일정 안내 링크 등은 전환 아님 */
+    for (var i = 0; i < MAP.length; i++){
+      if (!a.matches(MAP[i].sel)) continue;
+      var t = MAP[i].type, now = Date.now();
+      if (last[t] && now - last[t] < 1000) return;   /* 연타 중복 방지 */
+      last[t] = now;
+      try { var _conv = {}; _conv.type = t; wcs.trans(_conv); } catch(err){}
+      return;                                        /* 한 클릭 = 한 이벤트 */
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

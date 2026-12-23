@@ -207,3 +207,18 @@ body{background:#f7f7f4;}
 .map-link-btn.google{background:linear-gradient(135deg,rgba(26,115,232,0.04),rgba(26,115,232,0.10));border-color:rgba(26,115,232,0.25);}
 .map-link-btn.google:hover{border-color:rgba(26,115,232,0.5);}
 #glance .map-link-box{margin-top:18px;}
+/* 2026-12-22 시안: 외과 수술 페이지 (/surgery/) — 사진 한 장 칸, 카드 아래 링크 */
+.sp-photos.one{grid-template-columns:minmax(0,440px);}
+@media(max-width:760px){.sp-photos.one{grid-template-columns:1fr;}}
+.sp-card .sp-more{display:inline-block;margin-top:12px;font-size:0.82rem;font-weight:700;color:var(--navy);text-decoration:none;word-break:keep-all;}
+.sp-card .sp-more:hover{text-decoration:underline;}
+/* 2026-12-22 외과 페이지만: 제목은 '강아지·고양이' / '외과 수술 · 중성화' 단위로만 줄바꿈, 아주 작은 휴대폰에서 상단 병원명 한 줄 */
+.pg-surgery .sp-h1 .nw{white-space:nowrap;}
+@media(max-width:359px){
+  .pg-surgery #topnav{justify-content:flex-start;}
+  .pg-surgery .nr{margin-left:auto;}
+  .pg-surgery .nn{white-space:nowrap;font-size:0.95rem;}
+  .pg-surgery .nl{gap:10px;}
+  .pg-surgery .nt{padding:7px 9px;font-size:0.78rem;}
+  .pg-surgery #hamburger{padding:8px 4px 8px 8px;}
+}
