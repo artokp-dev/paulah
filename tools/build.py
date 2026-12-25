@@ -189,6 +189,8 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
     # 페이지에만 걸 CSS가 필요할 때 META "page_class" (2026-12-22 외과 페이지)
     page_cls = f' {e(meta["page_class"])}' if meta.get("page_class") else ''
     bar_cls = ' fb3-long' if bar_label else ''
+    # 휴대폰 하단 바 전화 버튼 글자 META "bar_tel_label" (2026-12-23 응급 페이지만, 예약해야 하는 것처럼 보이지 않게)
+    bar_tel = meta.get("bar_tel_label", "전화 예약")
     return f'''<!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="UTF-8">
@@ -290,7 +292,7 @@ def page_html(slug, meta, hero, main, sprite, ver, updated):
 <div class="floaters fb3{bar_cls}">
   <a href="https://pf.kakao.com/_xfkxekM/chat" target="_blank" rel="noopener" class="fb fk"><svg class="ic"><use href="#i-chat"></use></svg> 카카오 상담</a>
   <a href="https://naver.me/xKyevLBK" target="_blank" rel="noopener" class="fb fnv" aria-label="일반 진료 네이버 예약"><b>N</b> {bar_nv}</a>
-  <a href="tel:031-717-7558" class="fb ft2"><svg class="ic"><use href="#i-phone"></use></svg> <span class="fbw">031-717-7558</span><span class="fbm">전화 예약</span></a>
+  <a href="tel:031-717-7558" class="fb ft2"><svg class="ic"><use href="#i-phone"></use></svg> <span class="fbw">031-717-7558</span><span class="fbm">{e(bar_tel)}</span></a>
 </div>
 
 <script>
